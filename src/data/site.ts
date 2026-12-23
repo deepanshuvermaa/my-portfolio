@@ -1,0 +1,40 @@
+export const SITE_URL = "https://deepanshuvermaa.site";
+
+export const profile = {
+  name: "Deepanshu Verma",
+  role: "AI Engineer",
+  company: "Mivi",
+  email: "deepanshuverma966@gmail.com",
+  // Month precision only — the full date of birth stays out of a public repo.
+  born: { year: 2001, month: 6 },
+  careerStart: { year: 2024, month: 5 },
+  resume: "/resume.pdf",
+};
+
+/** Whole years between a {year, month} and `now`. */
+export function yearsSince(from: { year: number; month: number }, now = new Date()) {
+  const months = (now.getFullYear() - from.year) * 12 + (now.getMonth() + 1 - from.month);
+  return Math.floor(months / 12);
+}
+
+/** "2.5+" style experience label, rounded down to the nearest half year. */
+export function experienceLabel(now = new Date()) {
+  const { year, month } = profile.careerStart;
+  const months = (now.getFullYear() - year) * 12 + (now.getMonth() + 1 - month);
+  const halves = Math.floor(months / 6) / 2;
+  return `${halves % 1 === 0 ? halves.toFixed(0) : halves.toFixed(1)}+`;
+}
+
+export type Social = { label: string; handle: string; href: string };
+
+export const socials: Social[] = [
+  { label: "GitHub", handle: "deepanshuvermaa", href: "https://github.com/deepanshuvermaa" },
+  { label: "LinkedIn", handle: "deepanshu-verma", href: "https://www.linkedin.com/in/deepanshu-verma-238080200/" },
+  { label: "X", handle: "@Deepans695", href: "https://x.com/Deepans695" },
+  { label: "Instagram", handle: "@deepanshu.says", href: "https://www.instagram.com/deepanshu.says/" },
+  { label: "Substack", handle: "@deepanshusays", href: "https://substack.com/@deepanshusays" },
+  { label: "Blog", handle: "deepanshublogs", href: "https://deepanshublogs.pages.dev" },
+];
+
+export const mailto = (subject?: string) =>
+  `mailto:${profile.email}${subject ? `?subject=${encodeURIComponent(subject)}` : ""}`;
