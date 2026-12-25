@@ -442,7 +442,7 @@ export const projects: Project[] = [
       "Upload documents and get a grounded chat with citations, a knowledge graph, an MCP endpoint and an embeddable widget that learns from feedback.",
     period: "Apr – Sep 2026",
     role: "Creator",
-    liveUrl: "https://rag-anything-production.up.railway.app/docs",
+    liveUrl: "https://autorag-web-production.up.railway.app",
     tech: ["FastAPI", "PostgreSQL", "Redis", "Celery", "FAISS", "NetworkX", "React"],
     status: "Live",
     tier: "featured",
