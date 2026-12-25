@@ -1,4 +1,5 @@
-export const BLOG_URL = "https://deepanshublogs.pages.dev";
+// Served from this domain by src/proxy.ts. A literal, so tests can import this file without path aliases.
+export const BLOG_URL = "https://deepanshuverma.com/blogs";
 
 export interface Post {
   title: string;

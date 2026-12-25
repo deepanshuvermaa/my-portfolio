@@ -42,7 +42,7 @@ export const socials: Social[] = [
   { label: "X", handle: "@Deepans695", href: "https://x.com/Deepans695" },
   { label: "Instagram", handle: "@deepanshu.says", href: "https://www.instagram.com/deepanshu.says/" },
   { label: "Substack", handle: "@deepanshusays", href: "https://substack.com/@deepanshusays" },
-  { label: "Blog", handle: "deepanshublogs", href: "https://deepanshublogs.pages.dev" },
+  { label: "Blog", handle: "deepanshublogs", href: `${SITE_URL}/blogs` },
 ];
 
 export const mailto = (subject?: string) =>

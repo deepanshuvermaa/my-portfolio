@@ -29,6 +29,10 @@ export function GET() {
       return `- [${p.name}](${SITE_URL}/projects/${p.slug}): ${p.kicker}. ${p.description} (${facts}.)${figures ? ` Figures: ${figures}.` : ""}`;
     }),
     "",
+    "## Writing",
+    "",
+    `- [Blog](${SITE_URL}/blogs): engineering posts and essays. Index: ${SITE_URL}/blogs/llms.txt. Full text: ${SITE_URL}/blogs/llms-full.txt`,
+    "",
     "## Profiles",
     "",
     ...socials.map((s) => `- [${s.label}](${s.href})`),

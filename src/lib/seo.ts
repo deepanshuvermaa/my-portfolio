@@ -25,7 +25,8 @@ export function siteGraph() {
         alumniOf: { "@type": "CollegeOrUniversity", name: "Chandigarh University" },
         homeLocation: { "@type": "Place", address: { "@type": "PostalAddress", addressLocality: "Lucknow", addressCountry: "IN" } },
         email: `mailto:${profile.email}`,
-        sameAs: socials.map((s) => s.href),
+        // sameAs is for profiles elsewhere; the blog lives on this site.
+        sameAs: socials.map((s) => s.href).filter((href) => !href.startsWith(SITE_URL)),
         knowsAbout: [
           "AI agents",
           "Large language models",
