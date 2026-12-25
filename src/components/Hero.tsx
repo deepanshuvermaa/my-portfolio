@@ -3,7 +3,7 @@ import { FileText, Mail } from "lucide-react";
 import { projects } from "@/data/projects";
 import { experienceLabel, mailto, profile, yearsSince } from "@/data/site";
 
-const proof = [
+export const proof = [
   { value: "117", label: "paying users on Go2Billing" },
   { value: "500+", label: "applications my agent sent in a week" },
   { value: String(projects.length), label: "products, all built solo" },

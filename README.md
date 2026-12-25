@@ -1,4 +1,4 @@
-# deepanshuvermaa.site
+# deepanshuverma.com
 
 Personal portfolio of Deepanshu Verma: AI Engineer at Mivi and founder of Go2.
 

@@ -18,17 +18,21 @@ const caveat = Caveat({ variable: "--font-caveat", subsets: ["latin"], weight: [
 const description =
   "AI Engineer at Mivi and founder of Go2. I design, build and ship AI agents and software for Indian businesses, end to end, on my own.";
 
+const homeTitle = `${profile.name} — AI Engineer at Mivi, founder of Go2`;
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: `${profile.name} — AI Engineer`, template: `%s — ${profile.name}` },
+  title: { default: homeTitle, template: `%s — ${profile.name}` },
   description,
+  authors: [{ name: profile.name, url: SITE_URL }],
+  creator: profile.name,
   alternates: { canonical: "/" },
   icons: { icon: "/favicon.svg" },
   openGraph: {
     type: "website",
     url: SITE_URL,
     siteName: profile.name,
-    title: `${profile.name} — AI Engineer`,
+    title: homeTitle,
     description,
   },
   twitter: { card: "summary_large_image", creator: "@Deepans695" },

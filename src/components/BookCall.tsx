@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { ArrowUpRight, Video } from "lucide-react";
-import { booking, profile } from "@/data/site";
+import { SITE_HOST, booking, profile } from "@/data/site";
 import { calendarInviteUrl, dayLabel, istInstant, slotLabel, upcomingWeekdays, type Day } from "@/lib/booking";
 import { cn } from "@/lib/utils";
 
@@ -70,7 +70,7 @@ export default function BookCall() {
       minutes,
       guest: profile.email,
       title: `Intro call with ${profile.name}`,
-      details: "Booked from deepanshuvermaa.site. Add a Google Meet link before saving and I'll see you there.",
+      details: `Booked from ${SITE_HOST}. Add a Google Meet link before saving and I'll see you there.`,
     });
 
   return (

@@ -1,4 +1,5 @@
-export const SITE_URL = "https://deepanshuvermaa.site";
+export const SITE_URL = "https://deepanshuverma.com";
+export const SITE_HOST = new URL(SITE_URL).host;
 
 export const profile = {
   name: "Deepanshu Verma",
