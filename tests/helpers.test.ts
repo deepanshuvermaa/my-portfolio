@@ -34,6 +34,10 @@ test("parseFeed keeps full posts on the blog domain and skips Notes", () => {
 test("age and experience round down", () => {
   assert.equal(yearsSince({ year: 2001, month: 6 }, new Date(2026, 4, 30)), 24);
   assert.equal(yearsSince({ year: 2001, month: 6 }, new Date(2026, 5, 1)), 25);
-  assert.equal(experienceLabel(new Date(2026, 11, 24)), "2.5+");
-  assert.equal(experienceLabel(new Date(2027, 4, 1)), "3+");
+  // Career started May 2024; the label moves on the first of each month.
+  assert.equal(experienceLabel(new Date(2026, 11, 24)), "2 yrs 7 mos");
+  assert.equal(experienceLabel(new Date(2027, 0, 1)), "2 yrs 8 mos");
+  assert.equal(experienceLabel(new Date(2027, 4, 1)), "3 yrs");
+  assert.equal(experienceLabel(new Date(2025, 5, 1)), "1 yr 1 mo");
+  assert.equal(experienceLabel(new Date(2024, 4, 20)), "0 mos");
 });

@@ -52,10 +52,10 @@ export default function Hero() {
           Building the AI assistant at Mivi
         </span>
         <span className="inline-flex h-9 items-center rounded-full bg-card px-3.5 text-[14px] text-muted shadow-card">
-          <span className="mr-1 font-medium tabular-nums text-foreground" suppressHydrationWarning>
+          <span className="font-medium tabular-nums text-foreground" suppressHydrationWarning>
             {experienceLabel()}
           </span>
-          years shipping
+          &nbsp;experience
         </span>
         <a
           href={mailto("Hello Deepanshu")}
@@ -88,11 +88,12 @@ export default function Hero() {
         </p>
       </div>
 
-      <dl className="mt-10 grid grid-cols-1 gap-px overflow-hidden rounded-[20px] bg-border shadow-card sm:grid-cols-3">
+      <dl className="mt-10 grid grid-cols-3 gap-px overflow-hidden rounded-[20px] bg-border shadow-card">
         {proof.map((p) => (
-          <div key={p.label} className="bg-elevated px-5 py-5">
-            <dt className="text-[13px] text-muted">{p.label}</dt>
-            <dd className="mt-1 text-[28px] font-semibold tracking-tight tabular-nums text-foreground">{p.value}</dd>
+          // Figure on top so the three line up even when a label wraps.
+          <div key={p.label} className="flex flex-col-reverse justify-end gap-1 bg-elevated px-3.5 py-4 sm:px-5 sm:py-5">
+            <dt className="text-pretty text-[12px] leading-snug text-muted sm:text-[13px]">{p.label}</dt>
+            <dd className="text-[22px] font-semibold tracking-tight tabular-nums text-foreground sm:text-[28px]">{p.value}</dd>
           </div>
         ))}
       </dl>

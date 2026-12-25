@@ -25,12 +25,12 @@ export function yearsSince(from: { year: number; month: number }, now = new Date
   return Math.floor(months / 12);
 }
 
-/** "2.5+" style experience label, rounded down to the nearest half year. */
+/** Time since the career start, to the month: "2 yrs 7 mos", "3 yrs", "1 yr 1 mo". */
 export function experienceLabel(now = new Date()) {
   const { year, month } = profile.careerStart;
-  const months = (now.getFullYear() - year) * 12 + (now.getMonth() + 1 - month);
-  const halves = Math.floor(months / 6) / 2;
-  return `${halves % 1 === 0 ? halves.toFixed(0) : halves.toFixed(1)}+`;
+  const total = Math.max(0, (now.getFullYear() - year) * 12 + (now.getMonth() + 1 - month));
+  const unit = (n: number, one: string) => (n ? `${n} ${one}${n === 1 ? "" : "s"}` : "");
+  return [unit(Math.floor(total / 12), "yr"), unit(total % 12, "mo")].filter(Boolean).join(" ") || "0 mos";
 }
 
 export type Social = { label: string; handle: string; href: string };

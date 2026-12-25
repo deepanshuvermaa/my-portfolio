@@ -365,6 +365,7 @@ export const projects: Project[] = [
     tech: ["Electron", "React", "TypeScript", "Zustand", "Fastify", "PostgreSQL", "whisper.cpp"],
     status: "Beta",
     tier: "featured",
+    icon: "/images/icons/wingman.png",
     images: img("wingman-1", "wingman-2"),
     metrics: [
       { value: "5", label: "LLM providers, fastest answers first" },
@@ -446,6 +447,7 @@ export const projects: Project[] = [
     tech: ["FastAPI", "PostgreSQL", "Redis", "Celery", "FAISS", "NetworkX", "React"],
     status: "Live",
     tier: "featured",
+    icon: "/images/icons/autorag.png",
     images: img("autorag-1", "autorag-2"),
     metrics: [
       { value: "3", label: "retrievers fused per query" },
@@ -553,6 +555,7 @@ export const projects: Project[] = [
     tech: ["Tauri 2", "Rust", "React", "TypeScript", "Python", "whisper-rs", "QuickJS"],
     status: "In progress",
     tier: "product",
+    icon: "/images/icons/murari.png",
     images: [],
     metrics: [{ value: "21k", label: "lines of Rust" }],
     story: {
@@ -658,6 +661,7 @@ export const projects: Project[] = [
     tech: ["TypeScript", "Node.js", "Model Context Protocol", "OAuth 2.1 PKCE", "Groq", "Vitest"],
     status: "Open source",
     tier: "product",
+    icon: "/images/icons/kravr.png",
     images: img("kravr-1"),
     metrics: [
       { value: "35", label: "MCP tools across 3 servers" },
@@ -695,6 +699,7 @@ export const projects: Project[] = [
     tech: ["TypeScript", "Chrome Extensions MV3", "MediaPipe", "Canvas API", "MediaStream API", "Vite"],
     status: "Open source",
     tier: "product",
+    icon: "/images/icons/airdraw.png",
     images: [],
     story: {
       origin:

@@ -12,11 +12,12 @@ export default function Projects() {
     description: p.description,
     status: p.status,
     year: lastYear(p.period),
+    icon: p.icon,
     image: p.images[0],
   }));
 
   return (
-    <section id="work" aria-labelledby="work-title" className="pt-28 sm:pt-36">
+    <section id="work" aria-labelledby="work-title" className="pt-12 sm:pt-16">
       <SectionHeader index="01" title="Work">
         <h2 id="work-title" className="max-w-2xl text-[32px] font-semibold leading-[1.1] tracking-[-0.025em] text-foreground sm:text-[40px]">
           Products I’ve designed, built and shipped on my own.

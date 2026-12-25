@@ -1,4 +1,5 @@
 import SectionHeader from "@/components/SectionHeader";
+import { TechChip } from "@/components/TechLogo";
 import { experiences } from "@/data/experience";
 
 export default function Experience() {
@@ -46,9 +47,7 @@ export default function Experience() {
                 </ul>
                 <ul className="mt-5 flex flex-wrap gap-1.5" aria-label="Stack">
                   {e.tech.map((t) => (
-                    <li key={t} className="rounded-full bg-card px-2.5 py-1 text-[12px] text-muted" translate="no">
-                      {t}
-                    </li>
+                    <TechChip key={t} name={t} />
                   ))}
                 </ul>
               </div>

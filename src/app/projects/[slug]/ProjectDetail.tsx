@@ -3,8 +3,11 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, ChevronDown } from "lucide-react";
 import type { Project } from "@/data/projects";
 import { ComingSoon, StatusBadge } from "@/components/ProjectCard";
+import ProjectIcon from "@/components/ProjectIcon";
+import { TechChip } from "@/components/TechLogo";
 import { GithubIcon } from "@/components/icons";
 import Footer from "@/components/Footer";
+import { cn } from "@/lib/utils";
 
 const host = (url: string) => new URL(url).hostname.replace(/^www\./, "");
 const TOP_FEATURES = 6;
@@ -23,9 +26,9 @@ function Shot({ src, alt, priority = false }: { src: string; alt: string; priori
   );
 }
 
-function Feature({ text }: { text: string }) {
+function Feature({ text, className }: { text: string; className?: string }) {
   return (
-    <li className="flex gap-3 rounded-[18px] bg-elevated p-4 text-[15px] leading-relaxed text-muted shadow-card">
+    <li className={cn("flex gap-3 rounded-[18px] bg-elevated p-4 text-[15px] leading-relaxed text-muted shadow-card", className)}>
       <Check size={16} strokeWidth={2.25} className="mt-1 shrink-0 text-green" aria-hidden />
       {text}
     </li>
@@ -64,15 +67,7 @@ export default function ProjectDetail({ project: p, nextProject }: { project: Pr
 
       <header className="mt-8">
         <div className="flex items-center gap-4">
-          {p.icon ? (
-            <span className="img-outline relative size-16 shrink-0 overflow-hidden rounded-[18px]">
-              <Image src={p.icon} alt="" width={64} height={64} className="size-full object-cover" priority />
-            </span>
-          ) : (
-            <span className="grid size-16 shrink-0 place-items-center rounded-[18px] bg-card text-[26px] font-semibold text-foreground" aria-hidden>
-              {p.name[0]}
-            </span>
-          )}
+          <ProjectIcon project={p} size={64} priority />
           <div className="min-w-0">
             <h1 className="text-[32px] font-semibold leading-tight tracking-[-0.03em] text-foreground sm:text-[44px]">{p.name}</h1>
             <p className="text-[15px] text-muted">{p.kicker}</p>
@@ -127,15 +122,15 @@ export default function ProjectDetail({ project: p, nextProject }: { project: Pr
       </div>
 
       {p.metrics && (
-        <dl className="mt-4 grid gap-3 sm:grid-cols-3">
+        <dl className="mt-3 grid grid-cols-3 gap-2 sm:mt-4 sm:gap-3">
           {p.metrics.map((m) => (
-            // Phones: one compact row per figure. Larger screens: tiles with the figure on top.
+            // Figure on top; three across even on phones.
             <div
               key={m.label}
-              className="flex flex-row-reverse items-baseline justify-end gap-3 rounded-[20px] bg-elevated px-5 py-4 shadow-card sm:flex-col-reverse sm:items-start sm:justify-start sm:gap-1 sm:py-5"
+              className="flex flex-col-reverse justify-end gap-1 rounded-[16px] bg-elevated px-3 py-3.5 shadow-card sm:rounded-[20px] sm:px-5 sm:py-5"
             >
-              <dt className="text-[14px] text-muted">{m.label}</dt>
-              <dd className="text-[24px] font-semibold tracking-[-0.02em] tabular-nums text-foreground sm:text-[30px]">{m.value}</dd>
+              <dt className="text-pretty text-[12px] leading-snug text-muted sm:text-[14px]">{m.label}</dt>
+              <dd className="text-[20px] font-semibold tracking-[-0.02em] tabular-nums text-foreground sm:text-[30px]">{m.value}</dd>
             </div>
           ))}
         </dl>
@@ -148,13 +143,22 @@ export default function ProjectDetail({ project: p, nextProject }: { project: Pr
 
       <section className="mt-20">
         <Label>What it does</Label>
-        <ul className="mt-5 grid gap-3 md:grid-cols-2">
+        {/* Phones and small tablets: every feature in one swipeable row. */}
+        <ul
+          aria-label="Features"
+          className="-mx-4 mt-5 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-4 [scrollbar-width:none] sm:-mx-6 sm:scroll-px-6 sm:px-6 md:hidden [&::-webkit-scrollbar]:hidden"
+        >
+          {p.story.features.map((f) => (
+            <Feature key={f} text={f} className="w-[78%] max-w-[320px] shrink-0 snap-start" />
+          ))}
+        </ul>
+        <ul className="mt-5 grid gap-3 max-md:hidden md:grid-cols-2">
           {top.map((f) => (
             <Feature key={f} text={f} />
           ))}
         </ul>
         {more.length > 0 && (
-          <details className="group mt-3">
+          <details className="group mt-3 max-md:hidden">
             <summary className="pressable inline-flex h-10 cursor-pointer list-none items-center gap-1.5 rounded-full px-3 text-[14px] font-medium text-muted hover:text-foreground [&::-webkit-details-marker]:hidden">
               <span className="group-open:hidden">Show {more.length} more</span>
               <span className="hidden group-open:inline">Show fewer</span>
@@ -181,9 +185,7 @@ export default function ProjectDetail({ project: p, nextProject }: { project: Pr
         <Label>Under the hood</Label>
         <ul className="mt-5 flex flex-wrap gap-1.5" aria-label="Stack">
           {p.tech.map((t) => (
-            <li key={t} className="rounded-full bg-card px-3 py-1.5 text-[13px] text-muted" translate="no">
-              {t}
-            </li>
+            <TechChip key={t} name={t} />
           ))}
         </ul>
         <div className="mt-8 border-b border-border">
@@ -222,15 +224,7 @@ export default function ProjectDetail({ project: p, nextProject }: { project: Pr
           className="group mt-4 flex items-center justify-between gap-6 rounded-[24px] bg-elevated p-5 shadow-card transition-shadow duration-200 hover:shadow-card-hover sm:p-6"
         >
           <span className="flex min-w-0 items-center gap-4">
-            {nextProject.icon ? (
-              <span className="img-outline relative size-12 shrink-0 overflow-hidden rounded-[14px]">
-                <Image src={nextProject.icon} alt="" width={48} height={48} className="size-full object-cover" />
-              </span>
-            ) : (
-              <span className="grid size-12 shrink-0 place-items-center rounded-[14px] bg-card text-[20px] font-semibold text-foreground" aria-hidden>
-                {nextProject.name[0]}
-              </span>
-            )}
+            <ProjectIcon project={nextProject} size={48} />
             <span className="min-w-0">
               <span className="block text-[13px] text-subtle">Next project</span>
               <span className="block truncate text-[19px] font-semibold tracking-[-0.015em] text-foreground">{nextProject.name}</span>

@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
 import { ComingSoon } from "@/components/ProjectCard";
+import ProjectIcon from "@/components/ProjectIcon";
 import type { Status } from "@/data/projects";
 
 export interface ListItem {
@@ -13,6 +14,7 @@ export interface ListItem {
   description: string;
   status: Status;
   year: string;
+  icon?: string;
   image?: string;
 }
 
@@ -71,9 +73,7 @@ export default function ProjectList({ items }: { items: ListItem[] }) {
               onPointerEnter={() => setActive(i)}
               className="group flex items-center gap-4 rounded-[14px] px-3 py-3 sm:py-3.5"
             >
-              <span className="img-outline relative hidden aspect-[16/10] w-20 shrink-0 overflow-hidden rounded-[8px] bg-card [@media(hover:none)]:block">
-                {p.image && <Image src={p.image} alt="" fill sizes="80px" className="object-cover object-top" />}
-              </span>
+              <ProjectIcon project={p} size={36} className="self-start sm:self-center" />
               <span className="min-w-0 flex-1 sm:flex sm:items-baseline sm:gap-3">
                 <span className="block text-[16px] font-medium tracking-tight text-foreground sm:shrink-0">{p.name}</span>
                 <span className="mt-0.5 line-clamp-2 text-[15px] text-muted transition-colors duration-150 group-hover:text-foreground sm:mt-0 sm:line-clamp-1">

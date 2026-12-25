@@ -25,9 +25,17 @@ export default function About() {
         </p>
 
         <div className="relative">
+          {/* Below xl there's no margin to tape it beside the letter, so it sits on top. */}
+          <figure className="relative z-10 mx-auto -mb-8 w-36 rotate-[4deg] bg-white p-2 pb-7 shadow-[0_18px_40px_rgb(40_8_0/0.45)] sm:-mb-10 sm:w-40 xl:hidden">
+            <div className="relative aspect-[4/5] overflow-hidden">
+              <Image src="/images/portrait.webp" alt="Deepanshu" fill sizes="160px" className="object-cover" />
+            </div>
+            <figcaption className="mt-1.5 text-center font-hand text-[18px] text-neutral-700">that’s me</figcaption>
+            <span aria-hidden className="absolute -top-3 left-1/2 h-6 w-16 -translate-x-1/2 -rotate-3 bg-[#f3e7c9]/80 shadow-sm" />
+          </figure>
           <div className="stamp-shadow sm:-rotate-[1.2deg]">
             <article className="stamp bg-[#fbf6ec]">
-              <div className="relative bg-[#fbf6ec] px-6 py-10 text-[#2b2118] sm:px-14 sm:py-14">
+              <div className="relative bg-[#fbf6ec] px-6 pb-10 pt-14 text-[#2b2118] sm:px-14 sm:py-14 max-xl:sm:pt-16">
                 <div aria-hidden className="grain pointer-events-none absolute inset-0 opacity-[0.07] mix-blend-multiply" />
                 <h2 id="about-title" className="font-serif text-[30px] leading-tight tracking-tight sm:text-[38px]">
                   hey, i’m deepanshu.

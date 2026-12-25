@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import ProjectIcon from "@/components/ProjectIcon";
 import type { Project } from "@/data/projects";
 
 const host = (url: string) => new URL(url).hostname.replace(/^www\./, "");
@@ -10,11 +11,7 @@ export default function SpotlightCard({ project: p, priority = false }: { projec
     <article data-focus-item className="relative flex flex-col rounded-[28px] bg-elevated p-2.5 shadow-card">
       <div className="px-4 pb-2 pt-4 sm:px-5 sm:pt-5">
         <div className="flex items-center gap-4">
-          {p.icon && (
-            <span className="img-outline relative size-14 shrink-0 overflow-hidden rounded-[16px]">
-              <Image src={p.icon} alt="" width={56} height={56} className="size-full object-cover" />
-            </span>
-          )}
+          <ProjectIcon project={p} size={56} />
           <div className="min-w-0">
             <h3 className="text-[24px] font-semibold leading-tight tracking-[-0.02em] text-foreground sm:text-[28px]">
               {/* Stretched link: the whole card opens the case study */}
