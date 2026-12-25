@@ -1,16 +1,7 @@
 import Image from "next/image";
 import { ArrowUpRight, FileText, Mail } from "lucide-react";
-import { GithubIcon, InstagramIcon, LinkedinIcon, SubstackIcon, XIcon } from "@/components/icons";
 import { projects } from "@/data/projects";
-import { experienceLabel, mailto, profile, socials, yearsSince } from "@/data/site";
-
-const iconFor: Record<string, React.ComponentType<{ size?: number }>> = {
-  GitHub: GithubIcon,
-  LinkedIn: LinkedinIcon,
-  X: XIcon,
-  Instagram: InstagramIcon,
-  Substack: SubstackIcon,
-};
+import { experienceLabel, mailto, profile, yearsSince } from "@/data/site";
 
 const proof = [
   { value: "117", label: "paying users on Go2Billing" },
@@ -50,26 +41,6 @@ export default function Hero() {
             <span className="mx-2 text-subtle">·</span>Founder of Go2
           </p>
         </div>
-        <ul className="-mx-2 flex items-center">
-          {socials
-            .filter((s) => iconFor[s.label])
-            .map((s) => {
-              const Icon = iconFor[s.label];
-              return (
-                <li key={s.label}>
-                  <a
-                    href={s.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`${s.label} (${s.handle})`}
-                    className="pressable grid size-11 place-items-center rounded-full text-muted transition-colors duration-150 hover:bg-card hover:text-foreground"
-                  >
-                    <Icon size={18} />
-                  </a>
-                </li>
-              );
-            })}
-        </ul>
       </div>
 
       <div className="mt-6 flex flex-wrap items-center gap-2.5">

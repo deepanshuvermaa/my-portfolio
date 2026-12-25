@@ -31,7 +31,7 @@ export default function TechStack() {
         target="_blank"
         rel="noopener noreferrer"
         data-cursor="code"
-        className="mt-8 block overflow-x-auto rounded-[20px] bg-elevated p-5 shadow-card"
+        className="mt-8 block overflow-x-auto rounded-[20px] bg-elevated p-5 shadow-card [direction:rtl]"
         aria-label="GitHub contribution graph for deepanshuvermaa"
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -41,7 +41,7 @@ export default function TechStack() {
           width={663}
           height={104}
           loading="lazy"
-          className="w-full min-w-[600px] dark:opacity-90"
+          className="w-full min-w-[600px] [direction:ltr] dark:opacity-90"
         />
       </a>
     </section>

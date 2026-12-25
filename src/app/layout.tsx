@@ -4,6 +4,8 @@ import { Toaster } from "sonner";
 import { ThemeProvider, themeInitScript } from "@/components/ThemeProvider";
 import Nav from "@/components/Nav";
 import CursorPill from "@/components/CursorPill";
+import Dock from "@/components/Dock";
+import FocusLayer from "@/components/FocusLayer";
 import CommandPalette from "@/components/CommandPalette";
 import { SITE_URL, profile } from "@/data/site";
 import "./globals.css";
@@ -60,9 +62,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </a>
           <Nav />
           {children}
+          <FocusLayer />
+          <Dock />
           <CommandPalette />
           <CursorPill />
-          <Toaster position="bottom-center" />
+          <Toaster position="top-center" />
         </ThemeProvider>
       </body>
     </html>

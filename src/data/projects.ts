@@ -1,5 +1,5 @@
 export type Status = "Live" | "Beta" | "In progress" | "Open source";
-export type Tier = "featured" | "product" | "lab";
+export type Tier = "spotlight" | "featured" | "product" | "lab";
 
 export interface Metric {
   value: string;
@@ -20,6 +20,11 @@ export interface Project {
   tech: string[];
   status: Status;
   tier: Tier;
+  /** Square app icon, used in the dock and spotlight cards. */
+  icon?: string;
+  /** One-line pitch and headline figure for spotlight cards. */
+  tagline?: string;
+  badge?: string;
   /** First image is the cover. Empty means "screenshot coming soon". */
   images: string[];
   metrics?: Metric[];
@@ -50,7 +55,10 @@ export const projects: Project[] = [
     liveUrl: "https://pursuitofnext.com",
     tech: ["Python", "FastAPI", "PostgreSQL", "Next.js", "Playwright", "Electron", "LLM Router"],
     status: "Live",
-    tier: "featured",
+    tier: "spotlight",
+    icon: "/images/icons/pursuit-of-next.png",
+    tagline: "An AI agent that finds fresh roles, grades each against your CV and applies from your own laptop.",
+    badge: "1,273 applications sent",
     images: img("pursuit-of-next-1", "pursuit-of-next-2"),
     metrics: [
       { value: "1,273", label: "applications sent on a real search" },
@@ -93,6 +101,7 @@ export const projects: Project[] = [
     tech: ["TypeScript", "Hono", "PostgreSQL", "React", "Python", "Pipecat", "Sarvam AI", "Electron"],
     status: "Live",
     tier: "featured",
+    icon: "/images/icons/theagency.png",
     images: img("theagency-1", "theagency-2"),
     metrics: [
       { value: "1.3–1.8 s", label: "measured voice reply time" },
@@ -269,7 +278,10 @@ export const projects: Project[] = [
     liveUrl: "https://go2billingsoftware.com/",
     tech: ["Node.js", "Express", "PostgreSQL", "React Native", "Electron", "SQLCipher", "Zustand"],
     status: "Live",
-    tier: "featured",
+    tier: "spotlight",
+    icon: "/images/icons/go2billing.png",
+    tagline: "GST billing and POS software for Indian shops, on the phones and PCs they already own, online or offline.",
+    badge: "117 paying users",
     images: img("go2billing-1", "go2billing-2"),
     metrics: [
       { value: "117", label: "paying users" },
@@ -311,6 +323,7 @@ export const projects: Project[] = [
     tech: ["Next.js", "React", "TypeScript", "Prisma", "PostgreSQL", "Firebase Auth", "Tesseract.js"],
     status: "Live",
     tier: "featured",
+    icon: "/images/icons/go2gst.png",
     images: img("go2gst-1"),
     metrics: [
       { value: "58", label: "API routes, each gated by an auth test" },
@@ -391,6 +404,7 @@ export const projects: Project[] = [
     tech: ["React 19", "Vite PWA", "TypeScript", "Express", "PostgreSQL 16", "Kysely", "Firebase Auth"],
     status: "Live",
     tier: "featured",
+    icon: "/images/icons/localjobs.png",
     images: img("localjobs-1", "localjobs-2"),
     metrics: [
       { value: "214", label: "test files across API and app" },
@@ -746,6 +760,7 @@ export const projects: Project[] = [
     tech: ["React", "Zustand", "IndexedDB", "Cloudflare D1", "Durable Objects", "Excalidraw", "Workbox"],
     status: "Live",
     tier: "product",
+    icon: "/images/icons/life.png",
     images: img("life-1", "life-2"),
     metrics: [{ value: "15+", label: "modules in one app" }],
     story: {
@@ -834,6 +849,5 @@ export const projects: Project[] = [
   },
 ];
 
-export const featuredProjects = projects.filter((p) => p.tier === "featured");
-export const moreProjects = projects.filter((p) => p.tier === "product");
-export const labProjects = projects.filter((p) => p.tier === "lab");
+export const spotlightProjects = projects.filter((p) => p.tier === "spotlight");
+export const listedProjects = projects.filter((p) => p.tier !== "spotlight");

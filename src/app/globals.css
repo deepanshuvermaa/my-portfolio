@@ -173,6 +173,29 @@ html.dark ::selection {
   filter: drop-shadow(0 22px 34px rgb(40 8 0 / 0.5)) drop-shadow(0 2px 3px rgb(40 8 0 / 0.35));
 }
 
+/* Hover focus: everything except the hovered item softens behind a blur layer */
+.focus-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  background: color-mix(in oklab, var(--bg) 45%, transparent);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  transition: opacity 220ms var(--ease-out), visibility 0s linear 220ms;
+}
+.focus-layer[data-on="true"] {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 220ms var(--ease-out), visibility 0s;
+}
+.is-focused {
+  position: relative;
+  z-index: 45;
+}
+
 /* Custom cursor: hide the system pointer only where the pill takes over */
 @media (hover: hover) and (pointer: fine) {
   html.has-cursor-pill [data-cursor],

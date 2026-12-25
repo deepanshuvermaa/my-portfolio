@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
-import { ThemeToggle } from "@/components/ThemeProvider";
 import { profile } from "@/data/site";
 
 const links = [
@@ -65,7 +64,6 @@ export default function Nav() {
               </li>
             ))}
           </ul>
-          <ThemeToggle />
           <a
             href={profile.resume}
             target="_blank"

@@ -2,7 +2,7 @@ import { profile } from "@/data/site";
 
 export default function Footer() {
   return (
-    <footer className="mt-28 flex flex-col gap-2 border-t border-border py-8 text-[13px] text-subtle sm:flex-row sm:items-center sm:justify-between">
+    <footer className="mt-28 flex flex-col gap-2 border-t border-border pb-32 pt-8 text-[13px] text-subtle sm:flex-row sm:items-center sm:justify-between">
       <p>
         © {new Date().getFullYear()} {profile.name}. Designed and built by me.
       </p>

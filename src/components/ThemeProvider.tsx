@@ -1,7 +1,6 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
-import { Moon, Sun } from "lucide-react";
 
 type Theme = "light" | "dark";
 
@@ -30,32 +29,4 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   return <ThemeContext.Provider value={{ theme, toggle }}>{children}</ThemeContext.Provider>;
-}
-
-export function ThemeToggle() {
-  const { theme, toggle } = useTheme();
-  const dark = theme === "dark";
-  return (
-    <button
-      type="button"
-      onClick={toggle}
-      aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}
-      className="pressable relative grid size-10 place-items-center rounded-full text-foreground hover:bg-card"
-    >
-      <Sun
-        size={18}
-        strokeWidth={1.75}
-        aria-hidden
-        className="absolute transition-[opacity,transform,filter] duration-200 ease-out"
-        style={{ opacity: dark ? 1 : 0, transform: `scale(${dark ? 1 : 0.6})`, filter: `blur(${dark ? 0 : 2}px)` }}
-      />
-      <Moon
-        size={18}
-        strokeWidth={1.75}
-        aria-hidden
-        className="absolute transition-[opacity,transform,filter] duration-200 ease-out"
-        style={{ opacity: dark ? 0 : 1, transform: `scale(${dark ? 0.6 : 1})`, filter: `blur(${dark ? 2 : 0}px)` }}
-      />
-    </button>
-  );
 }
