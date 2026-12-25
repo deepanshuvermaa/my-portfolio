@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowUpRight, FileText, Mail } from "lucide-react";
+import { FileText, Mail } from "lucide-react";
 import { projects } from "@/data/projects";
 import { experienceLabel, mailto, profile, yearsSince } from "@/data/site";
 
@@ -97,13 +97,6 @@ export default function Hero() {
         ))}
       </dl>
 
-      <a
-        href="#work"
-        className="group mt-6 inline-flex items-center gap-1 text-[14px] font-medium text-muted hover:text-foreground"
-      >
-        See the work
-        <ArrowUpRight size={15} className="rotate-90 transition-transform duration-200 ease-out group-hover:translate-y-0.5" aria-hidden />
-      </a>
     </section>
   );
 }

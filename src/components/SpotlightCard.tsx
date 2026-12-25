@@ -9,30 +9,28 @@ export default function SpotlightCard({ project: p, priority = false }: { projec
   return (
     <article data-focus-item className="relative flex flex-col rounded-[28px] bg-elevated p-2.5 shadow-card">
       <div className="px-4 pb-2 pt-4 sm:px-5 sm:pt-5">
-        <div className="flex items-start justify-between gap-4">
-          <div className="flex min-w-0 items-center gap-4">
-            {p.icon && (
-              <span className="img-outline relative size-14 shrink-0 overflow-hidden rounded-[16px]">
-                <Image src={p.icon} alt="" width={56} height={56} className="size-full object-cover" />
-              </span>
-            )}
-            <h3 className="truncate text-[24px] font-semibold tracking-[-0.02em] text-foreground sm:text-[28px]">
+        <div className="flex items-center gap-4">
+          {p.icon && (
+            <span className="img-outline relative size-14 shrink-0 overflow-hidden rounded-[16px]">
+              <Image src={p.icon} alt="" width={56} height={56} className="size-full object-cover" />
+            </span>
+          )}
+          <div className="min-w-0">
+            <h3 className="text-[24px] font-semibold leading-tight tracking-[-0.02em] text-foreground sm:text-[28px]">
               {/* Stretched link: the whole card opens the case study */}
               <Link href={`/projects/${p.slug}`} data-cursor="view" className="after:absolute after:inset-0 after:rounded-[28px]">
                 {p.name}
               </Link>
             </h3>
+            {p.badge && (
+              <p className="mt-1 flex items-center gap-1.5 text-[14px] font-medium tabular-nums text-muted">
+                <span className="size-1.5 rounded-full bg-green" aria-hidden />
+                {p.badge}
+              </p>
+            )}
           </div>
-          {p.badge && (
-            <span className="mt-1 hidden shrink-0 rounded-[10px] bg-card px-3 py-1.5 text-[14px] font-medium tabular-nums text-foreground sm:block">
-              {p.badge}
-            </span>
-          )}
         </div>
         <p className="mt-5 max-w-md text-pretty text-[17px] leading-relaxed text-muted">{p.tagline ?? p.description}</p>
-        {p.badge && (
-          <p className="mt-3 text-[14px] font-medium tabular-nums text-foreground sm:hidden">{p.badge}</p>
-        )}
         {p.liveUrl && (
           <a
             href={p.liveUrl}

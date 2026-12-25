@@ -1,10 +1,27 @@
 "use client";
 
-import { ArrowUpRight, Check, Copy, Mail } from "lucide-react";
+import { ArrowUpRight, Check, Coffee, Copy, PenLine } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
+import BookCall from "@/components/BookCall";
 import SectionHeader from "@/components/SectionHeader";
+import { LinkedinIcon, XIcon } from "@/components/icons";
 import { mailto, profile, socials } from "@/data/site";
+
+const social = (label: string) => socials.find((s) => s.label === label)!;
+
+const linkedin = social("LinkedIn");
+const blog = social("Blog");
+const x = social("X");
+
+// The coffee card takes X's place once a coffee link is set in site.ts.
+const cards = [
+  { title: "Connect on LinkedIn", sub: "Work, roles and what I’m building", href: linkedin.href, tile: "bg-[#0A66C2] text-white", icon: <LinkedinIcon size={20} /> },
+  { title: "Read my writing", sub: "Essays on building and engineering", href: blog.href, tile: "bg-[linear-gradient(180deg,#ff9f43,#f26b1d)] text-white", icon: <PenLine size={19} strokeWidth={2} /> },
+  profile.coffee
+    ? { title: "Buy me a coffee", sub: "If something here helped you", href: profile.coffee, tile: "bg-[#FFDD00] text-black", icon: <Coffee size={20} strokeWidth={2} /> }
+    : { title: "Follow on X", sub: x.handle, href: x.href, tile: "bg-black text-white dark:ring-1 dark:ring-white/15", icon: <XIcon size={18} /> },
+];
 
 export default function Contact() {
   const [copied, setCopied] = useState(false);
@@ -28,53 +45,57 @@ export default function Contact() {
         </h2>
       </SectionHeader>
 
-      <div className="grid gap-5 md:grid-cols-[1.1fr_1fr]">
-        <div className="flex flex-col justify-between rounded-[20px] bg-elevated p-6 shadow-card sm:p-8">
-          <div>
-            <p className="text-[15px] text-muted">The fastest way to reach me</p>
-            <p className="mt-2 break-all text-[20px] font-medium tracking-tight text-foreground sm:text-[22px]">{profile.email}</p>
-          </div>
-          <div className="mt-8 flex flex-wrap gap-2.5">
-            <a
-              href={mailto("Hello Deepanshu")}
-              className="pressable inline-flex h-11 items-center gap-2 rounded-full bg-foreground px-5 text-[15px] font-medium text-background hover:opacity-90"
-            >
-              <Mail size={16} strokeWidth={2} aria-hidden />
-              Write an email
-            </a>
-            <button
-              type="button"
-              onClick={copy}
-              className="pressable inline-flex h-11 items-center gap-2 rounded-full bg-card px-5 text-[15px] font-medium text-foreground hover:bg-border"
-            >
-              {copied ? <Check size={16} aria-hidden /> : <Copy size={16} aria-hidden />}
-              {copied ? "Copied" : "Copy email"}
-            </button>
-          </div>
-        </div>
+      <div className="grid gap-4 md:grid-cols-[1.5fr_1fr]">
+        <BookCall />
 
-        <ul className="rounded-[20px] bg-elevated p-2 shadow-card">
-          {socials.map((s) => (
-            <li key={s.label}>
+        <ul className="grid gap-4 md:grid-rows-3">
+          {cards.map((c) => (
+            <li key={c.title}>
               <a
-                href={s.href}
+                href={c.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex h-12 items-center justify-between rounded-[12px] px-4 transition-colors duration-150 hover:bg-card"
+                className="group flex h-full flex-col justify-between gap-6 rounded-[24px] bg-elevated p-5 shadow-card transition-shadow duration-200 hover:shadow-card-hover"
               >
-                <span className="text-[15px] font-medium text-foreground">{s.label}</span>
-                <span className="flex items-center gap-2 text-[14px] text-muted">
-                  <span translate="no">{s.handle}</span>
+                <span className="flex items-start justify-between">
+                  <span className={`grid size-11 place-items-center rounded-[13px] ${c.tile}`} aria-hidden>
+                    {c.icon}
+                  </span>
                   <ArrowUpRight
-                    size={15}
+                    size={18}
                     aria-hidden
-                    className="transition-transform duration-200 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                    className="text-subtle transition-transform duration-200 ease-[var(--ease-out)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-foreground"
                   />
+                </span>
+                <span>
+                  <span className="block text-[16px] font-semibold tracking-[-0.01em] text-foreground">{c.title}</span>
+                  <span className="mt-0.5 block text-[14px] text-muted">{c.sub}</span>
                 </span>
               </a>
             </li>
           ))}
         </ul>
+
+        <div className="flex flex-col gap-6 rounded-[24px] bg-elevated p-6 shadow-card sm:p-8 md:col-span-2 md:flex-row md:items-end md:justify-between">
+          <div className="min-w-0">
+            <p className="text-[14px] text-muted">Or just write to me</p>
+            <a
+              href={mailto("Hello Deepanshu")}
+              className="mt-2 block break-words text-[clamp(18px,5vw,26px)] font-semibold leading-tight tracking-[-0.025em] text-foreground underline-offset-4 hover:underline sm:text-[32px] lg:text-[40px]"
+            >
+              {profile.email.split("@")[0]}
+              <wbr />@{profile.email.split("@")[1]}
+            </a>
+          </div>
+          <button
+            type="button"
+            onClick={copy}
+            className="pressable inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-[14px] bg-card px-5 text-[15px] font-medium text-foreground hover:bg-border"
+          >
+            {copied ? <Check size={16} aria-hidden /> : <Copy size={16} aria-hidden />}
+            {copied ? "Copied" : "Copy email"}
+          </button>
+        </div>
       </div>
     </section>
   );

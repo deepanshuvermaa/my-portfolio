@@ -9,6 +9,14 @@ export const profile = {
   born: { year: 2001, month: 6 },
   careerStart: { year: 2024, month: 5 },
   resume: "/resume.pdf",
+  // Buy Me a Coffee (or UPI) link. The coffee card on the contact section shows once this is set.
+  coffee: "",
+};
+
+// Intro calls: evening slots in India time, after the workday.
+export const booking = {
+  durations: [15, 30, 45],
+  slots: ["19:30", "20:30", "21:30"],
 };
 
 /** Whole years between a {year, month} and `now`. */
