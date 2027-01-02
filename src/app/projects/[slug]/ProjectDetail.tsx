@@ -136,6 +136,16 @@ export default function ProjectDetail({ project: p, nextProject }: { project: Pr
         </dl>
       )}
 
+      {p.recognition && (
+        <section className="mt-3 grid items-center gap-5 rounded-[24px] bg-elevated p-3 shadow-card sm:mt-4 md:grid-cols-2 md:gap-8">
+          <Image src={p.recognition.image} alt={p.recognition.alt} width={700} height={276} className="h-auto w-full rounded-[16px]" />
+          <div className="px-2 pb-3 md:p-0 md:pr-6">
+            <h2 className="text-pretty text-[20px] font-semibold leading-snug tracking-[-0.015em] text-foreground sm:text-[24px]">{p.recognition.title}</h2>
+            <p className="mt-2 text-pretty text-[15px] leading-relaxed text-muted">{p.recognition.detail}</p>
+          </div>
+        </section>
+      )}
+
       <section className="mt-20 max-w-3xl">
         <Label>Why I built it</Label>
         <p className="mt-4 text-pretty text-[22px] font-medium leading-snug tracking-[-0.015em] text-foreground sm:text-[26px]">{p.story.origin}</p>

@@ -28,6 +28,8 @@ export interface Project {
   /** First image is the cover. Empty means "screenshot coming soon". */
   images: string[];
   metrics?: Metric[];
+  /** Outside proof, such as a programme that accepted the project. Image is 700x276. */
+  recognition?: { title: string; detail: string; image: string; alt: string };
   story: {
     /** Why it exists: where the idea came from. */
     origin: string;
@@ -654,7 +656,7 @@ export const projects: Project[] = [
     name: "Kravr",
     kicker: "Cook, order or dine out",
     description:
-      "Type a dish and a budget, and Kravr compares cooking it, ordering it or dining out, using live Swiggy data through Swiggy’s MCP servers.",
+      "Type a dish and a budget, and Kravr compares cooking it, ordering it or dining out, using live Swiggy data through Swiggy’s MCP servers. Approved for the Swiggy Builders Club.",
     period: "Apr – Aug 2026",
     role: "Creator",
     githubUrl: "https://github.com/deepanshuvermaa/swiggy-prism",
@@ -668,6 +670,12 @@ export const projects: Project[] = [
       { value: "61", label: "test cases" },
       { value: "4", label: "eating personas" },
     ],
+    recognition: {
+      title: "Approved for the Swiggy Builders Club",
+      detail: "Swiggy approved my application on 24 June 2026, under Kravr’s first name, Swiggy Prism.",
+      image: "/images/work/swiggy-builders-club.webp",
+      alt: "Swiggy Builders Club email banner: Your application is Approved! Welcome to the Swiggy Builders Club.",
+    },
     story: {
       origin:
         "Every evening the same question: for this dish, this budget and this many people, should I cook, order or go out? Answering it meant three apps and mental maths, so I built one that does the comparison.",
