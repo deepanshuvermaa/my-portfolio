@@ -273,7 +273,7 @@ export const projects: Project[] = [
     kicker: "GST billing and POS suite",
     description:
       "GST billing and POS software for Indian shops that runs on the devices they already own, with Android, desktop and fully offline editions on one backend.",
-    period: "Sep 2024 – Present",
+    period: "Sep 2025 – Present",
     role: "Founder & Full Stack Engineer",
     liveUrl: "https://go2billingsoftware.com/",
     tech: ["Node.js", "Express", "PostgreSQL", "React Native", "Electron", "SQLCipher", "Zustand"],

@@ -50,7 +50,7 @@ export const experiences: Experience[] = [
     company: "Go2",
     role: "Founder & Engineer",
     type: "Founder",
-    startDate: "Sep 2024",
+    startDate: "Sep 2025",
     endDate: "Present",
     location: "Lucknow",
     url: "https://go2billingsoftware.com/",
